@@ -8,7 +8,7 @@
 2. 可以直接部署到域名根目录，也可以部署到 `/mineclaw-showcase/` 等子目录。
 3. 服务器只需按原目录结构提供静态文件；不需要 rewrite 或代理规则。
 
-请不要只上传 `index.html`。`architecture.html`、`assets/`、`media/`、`media-config.js` 都是页面的一部分。框架页使用显式 `.html` 地址，不依赖服务器 rewrite。
+完整站点包含 `index.html`、`architecture.html`、`relay.html`、`assets/`、`media/` 与 `media-config.js`。框架页和游戏页均使用显式 `.html` 地址。
 
 ## 补充视频
 
@@ -26,10 +26,14 @@ src: './media/videos/overview.mp4'
 
 ## 本地预览
 
-不能通过双击 `index.html` 验收 ES Module 页面。请在本目录启动任意静态文件服务器，例如：
+从源码预览时，在 `apps/minefriend-site` 目录运行以下命令。
 
 ```bash
-python3 -m http.server 8080
+npm ci
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-然后访问 `http://127.0.0.1:8080/`。
+打开 [林间中继站](http://127.0.0.1:4173/relay.html) 或 [站点首页](http://127.0.0.1:4173/)。
+
+单独托管静态发布包时，请让服务器以 JavaScript MIME 类型（如 `text/javascript`）提供 `.js` 文件。浏览器按 ES Module 加载游戏。
