@@ -1,5 +1,9 @@
 export const channels = Object.freeze(['频率', '相位', '增益']);
-const targets = [[2, 1, 3], [1, 3, 2], [3, 2, 1]].map(Object.freeze);
+const targets = [
+  [2, 1, 3],
+  [1, 3, 2],
+  [3, 2, 1],
+].map(Object.freeze);
 const zero = () => Object.freeze([0, 0, 0]);
 
 export function newSession(round = 0) {
@@ -15,7 +19,8 @@ export function openTerminal(state) {
 }
 
 export function turnDial(state, index) {
-  if (state.phase !== 'tuning' || !Number.isInteger(index) || index < 0 || index >= channels.length) return state;
+  if (state.phase !== 'tuning' || !Number.isInteger(index) || index < 0 || index >= channels.length)
+    return state;
   const dials = [...state.dials];
   dials[index] = (dials[index] + 1) % 4;
   return Object.freeze({ ...state, dials: Object.freeze(dials), report: '' });
@@ -33,7 +38,7 @@ export function nextSignal(state) {
 }
 
 export function waveAt(dials, x) {
-  return Math.sin(2 * Math.PI * ((dials[0] + 1) * x + dials[1] / 4)) * (dials[2] + 1) / 4;
+  return (Math.sin(2 * Math.PI * ((dials[0] + 1) * x + dials[1] / 4)) * (dials[2] + 1)) / 4;
 }
 
 export function dialValue(channel, step) {

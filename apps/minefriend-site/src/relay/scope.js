@@ -11,12 +11,14 @@ export function paintScope(ctx, width, height, state, glass = false) {
   ctx.setLineDash([]);
   ctx.beginPath();
   for (let i = 1; i < 12; i++) {
-    const x = Math.round(i * width / 12) + 0.5;
-    ctx.moveTo(x, 0); ctx.lineTo(x, height);
+    const x = Math.round((i * width) / 12) + 0.5;
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
   }
   for (let i = 1; i < 6; i++) {
-    const y = Math.round(i * height / 6) + 0.5;
-    ctx.moveTo(0, y); ctx.lineTo(width, y);
+    const y = Math.round((i * height) / 6) + 0.5;
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
   }
   ctx.stroke();
   function trace(dials, color, dash, thickness) {

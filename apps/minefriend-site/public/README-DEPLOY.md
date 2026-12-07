@@ -1,6 +1,6 @@
 # MineClaw 参赛介绍页 · 部署说明
 
-这个文件夹就是完整的静态网页发布包，不需要 Node.js、后端、数据库或 Minecraft 服务器。发布包包含宣传首页 `index.html` 与独立框架实现页 `architecture.html`。
+这个文件夹就是完整的静态网页发布包，不需要 Node.js、后端、数据库或 Minecraft 服务器。发布包包含宣传首页 `index.html`、独立框架实现页 `architecture.html` 和 WebGL 游戏《林间中继站》`relay.html`。用支持 WebGL 2 的浏览器打开游戏，点击场景里的终端即可调谐发报。
 
 ## 部署
 

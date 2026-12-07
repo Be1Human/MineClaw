@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#121b18" />
+    <meta name="description" content="在林间废线旁校准老式电台，向树林里的中继机发报。" />
+    <title>林间中继站 · WebGL 游戏</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/relay/game.css" />
+  </head>
+  <body>
+    <main id="game">
+      <header class="topline">
+        <div class="station-name">
+          <span class="rail-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h1>林间中继站</h1>
+        </div>
+        <div class="station-status">
+          <span class="pilot" aria-hidden="true"></span><span id="status">启动中</span>
+        </div>
+      </header>
+      <div id="view">
+        <canvas id="world" aria-label="俯视林间铁道、维修员和可点击的老式终端"></canvas>
+      </div>
+      <div class="controls">
+        <button type="button" id="open" class="action opener" disabled>
+          <span class="screen-icon" aria-hidden="true"></span>操作终端<span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <section id="panel" aria-labelledby="panel-title" hidden>
+        <header class="panel-head">
+          <h2 id="panel-title">信号调谐</h2>
+          <button type="button" id="close" aria-label="收起面板">×</button>
+        </header>
+        <div class="scope-wrap">
+          <canvas id="scope" width="420" height="100" aria-label="当前信号与目标波形"></canvas>
+        </div>
+        <div class="legend">
+          <span class="trace-line">当前</span><span class="trace-dash">目标</span
+          ><span id="matched"></span>
+        </div>
+        <div id="dials"></div>
+        <p id="feedback" aria-live="polite"></p>
+        <button type="button" id="send" class="action send">
+          发报<span aria-hidden="true">↗</span>
+        </button>
+        <button type="button" id="next" class="action send" hidden>
+          下一局<span aria-hidden="true">↗</span>
+        </button>
+      </section>
+      <p id="graphics" role="status" hidden></p>
+      <noscript>请启用 JavaScript 后打开中继站。</noscript>
+    </main>
+    <script type="module" src="./src/relay/main.js"></script>
+  </body>
+</html>
