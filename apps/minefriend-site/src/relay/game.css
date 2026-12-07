@@ -1,0 +1,62 @@
+:root { color-scheme: dark; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #eeedda; background: #111b18; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 2px solid #ffdc8b; outline-offset: 4px; }
+button:disabled { cursor: default; }
+#game { position: relative; height: 100vh; height: 100dvh; min-height: 290px; overflow: hidden; isolation: isolate; background: #172620; }
+#view, #world { width: 100%; height: 100%; display: block; }
+#view { position: absolute; inset: 0; }
+#world { touch-action: manipulation; }
+.topline { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: max(24px,env(safe-area-inset-top)) clamp(20px,3.8vw,68px) 34px; z-index: 2; pointer-events: none; background: linear-gradient(180deg,#0a1513ae,transparent); }
+.station-name, .station-status, .opener, .panel-head, .legend, .send { display: flex; align-items: center; }
+.station-name { gap: 12px; text-shadow: 0 1px 8px #0c1612; }
+h1, h2, p { margin: 0; }
+h1 { font: 600 clamp(19px,2.05vw,31px)/1.2 "Songti SC","STSong","SimSun",serif; letter-spacing: .13em; }
+.rail-mark { position: relative; width: 27px; height: 27px; border: 1px solid #e4e7c9ad; border-radius: 50%; display: inline-block; transform: rotate(-13deg); }
+.rail-mark i { position: absolute; left: 6px; right: 6px; height: 1px; top: 9px; background: #f0f2d6; }
+.rail-mark i:nth-child(2) { top: 13px; }
+.rail-mark i:nth-child(3) { top: 17px; }
+.station-status { gap: 9px; font-size: 12px; letter-spacing: .12em; padding: 8px 13px; border: 1px solid #e3e7c72e; border-radius: 2px; background: #14201bd6; }
+.pilot { width: 6px; height: 6px; border-radius: 50%; background: #d9a36a; box-shadow: 0 0 5px #d3a268aa; }
+#game.linked .pilot { background: #8ef3b2; box-shadow: 0 0 8px #70ce96; }
+.controls { position: absolute; bottom: max(28px,env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
+.action { gap: 13px; justify-content: center; font-size: 14px; font-weight: 650; letter-spacing: .11em; padding: 13px 20px; border-radius: 3px; }
+.opener { min-width: 155px; border: 1px solid #e7e6c891; background: #17231eee; color: #f2f1d9; box-shadow: 0 4px 18px #08120e60; }
+.opener:hover { background: #2b3c2f; }
+.screen-icon { width: 18px; height: 12px; border: 1.5px solid currentColor; border-radius: 2px; position: relative; }
+.screen-icon::after { content: ''; position: absolute; bottom: -4px; left: 3px; width: 9px; border-bottom: 1px solid currentColor; }
+#panel { position: absolute; right: clamp(12px,3vw,48px); bottom: clamp(14px,4vh,45px); width: min(342px,calc(100% - 24px)); border: 1px solid #939b7c; border-radius: 5px; padding: 15px 16px; background: #202b25f7; box-shadow: 0 9px 42px #04110f80, inset 0 0 0 3px #303c32; }
+.panel-head { justify-content: space-between; margin-bottom: 9px; }
+h2 { font: 600 19px/1.2 "Songti SC","STSong","SimSun",serif; letter-spacing: .13em; }
+#close { width: 33px; height: 31px; background: transparent; font-size: 23px; color: #c3c8b2; line-height: 1; }
+.scope-wrap { border: 1px solid #516b59; border-radius: 3px; overflow: hidden; background: #12231c; }
+#scope { width: 100%; height: 65px; display: block; }
+.legend { gap: 13px; margin: 8px 0 13px; font-size: 10px; color: #d2d5bd; }
+.trace-line::before,.trace-dash::before { content: ''; display: inline-block; width: 14px; margin-right: 5px; vertical-align: middle; border-top: 2px solid #80e0ba; }
+.trace-dash::before { border-top: 2px dashed #e4c68e; }
+#matched { margin-left: auto; }
+#dials { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+.dial { display: grid; justify-items: center; gap: 4px; padding: 6px 3px; border-radius: 3px; background: #18241e; border: 1px solid #536052; color: #f2f0d9; font-size: 12px; }
+.dial:hover { background: #314033; }
+.dial .knob { width: 25px; height: 25px; position: relative; border: 2px solid #121b17; outline: 1px solid #86917c; border-radius: 50%; background: repeating-conic-gradient(#73816d 0deg 13deg,#66735e 13deg 26deg); transform: rotate(var(--turn)); }
+.knob::after { content: ''; width: 2px; height: 9px; position: absolute; left: calc(50% - 1px); top: 1px; background: #f2dfad; }
+.dial output { font: 11px/1.2 ui-monospace,monospace; color: #c5cdb8; }
+.dial.tuned { border-color: #83b194; }
+#feedback { margin: 12px 0 10px; min-height: 18px; font-size: 12px; line-height: 1.5; color: #d7d8c3; }
+.send { width: 100%; padding: 10px; background: #d6d9b7; color: #1c2a20; }
+.send:hover { background: #ecedc8; }
+#graphics, noscript { position: absolute; left: 50%; top: 44%; transform: translate(-50%,-50%); background: #15231ef5; border: 1px solid #81907a; padding: 18px; text-align: center; min-width: min(320px,90vw); font-size: 14px; z-index: 4; }
+@media (max-aspect-ratio: 4/5) {
+  .topline { padding: max(17px,env(safe-area-inset-top)) 17px 26px; }
+  #view { top: 11%; height: 78%; }
+  #game.panel-open #view { top: 5%; height: calc(100% - min(350px,48%) - 5%); }
+  #panel { left: 50%; right: auto; transform: translateX(-50%); bottom: max(10px,env(safe-area-inset-bottom)); width: min(430px,calc(100% - 20px)); max-height: 48%; overflow: auto; }
+  .controls { bottom: max(6%,env(safe-area-inset-bottom)); }
+}
+@media (max-height: 570px) {
+  .topline { padding-top: 10px; }
+  #panel { max-height: calc(100% - 60px); overflow-y: auto; }
+  .controls { bottom: 12px; }
+}
